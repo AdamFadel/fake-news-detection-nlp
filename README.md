@@ -21,6 +21,17 @@ The project uses two CSV files:
 
 These files are **not included** in this repository due to file size. Place them inside the `data/` folder before running the notebook. See [`data/README.md`](data/README.md) for details on where to obtain them.
 
+Dataset source:  [Fake and Real News Dataset by Clement Bisaillon on Kaggle](https://www.kaggle.com/datasets/clmentbisaillon/fake-and-real-news-dataset).
+
+After downloading and extracting the dataset, place the files as follows:
+
+```text
+data/
+├── Fake.csv
+├── True.csv
+└── README.md
+```
+
 ---
 
 ## Team Division (6 Members)
@@ -29,7 +40,7 @@ These files are **not included** in this repository due to file size. Place them
 | Member            | Role | Main Responsibility | Key Deliverables |
 |-------------------|------|---------------------|------------------|
 | Mariam Adel       | Data Collection & Data Understanding | Select, load, inspect, clean, and explore the dataset | Clean dataset, dataset statistics, EDA visualizations |
-| Sara              | Text Preprocessing | Clean and normalize the article text before modelling | Preprocessed dataset, reusable preprocessing functions |
+| Sara Mohamed      | Text Preprocessing | Clean and normalize the article text before modelling | Preprocessed dataset, reusable preprocessing functions |
 | Shahd AbdElhay    | Feature Engineering (TF-IDF) | Convert cleaned text into numerical machine-learning features | TF-IDF matrix, train/test split, model-ready data |
 | Adam Fadel        | Baseline Model (Logistic Regression) | Build and evaluate the baseline classifier | Predictions, evaluation metrics, confusion matrix |
 | Jomana El-Saghier | Advanced Model (BERT / LSTM) | Implement and evaluate a deep learning model | Advanced model results, comparison with baseline model |
@@ -90,7 +101,7 @@ These files are **not included** in this repository due to file size. Place them
 
 ---
 
-### Sara mohamed: Text Preprocessing
+### Sara Mohamed: Text Preprocessing
 
 **Responsibilities**
 
@@ -124,7 +135,7 @@ These files are **not included** in this repository due to file size. Place them
 **Tools**
 
 - NLTK
-- spaCy
+- Regular expressions
 
 **Deliverables**
 
@@ -318,8 +329,6 @@ These files are **not included** in this repository due to file size. Place them
 
 ---
 
----
-
 ## Models Used
 
 All three models were implemented and evaluated in the notebook:
@@ -339,7 +348,7 @@ All three models were implemented and evaluated in the notebook:
 - **Semantic embeddings:** `all-MiniLM-L6-v2` via `sentence-transformers`; approximate nearest-neighbour search via FAISS
 - **Model training:** scikit-learn (LR), TensorFlow/Keras (LSTM), HuggingFace Trainer API (BERT)
 - **Evaluation:** accuracy, precision, recall, F1-score, confusion matrix, classification report
-- **Visualisation:** class distribution, text length histogram, word clouds, TF-IDF bar charts, per-class pattern analysis
+- **Visualization:** class distribution, text length histogram, word clouds, TF-IDF bar charts, per-class pattern analysis
 
 ---
 
@@ -397,7 +406,7 @@ fake-news-detection-nlp/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-username>/fake-news-detection-nlp.git
+git clone https://github.com/AdamFadel/fake-news-detection-nlp.git
 cd fake-news-detection-nlp
 ```
 
@@ -410,13 +419,24 @@ pip install -r requirements.txt
 Place `Fake.csv` and `True.csv` inside the `data/` folder. See [`data/README.md`](data/README.md) for the source.
 
 ### 4. Open and run the notebook
+
+From the project root, move into the `notebooks/` folder and start Jupyter Notebook:
+
 ```bash
-jupyter notebook notebooks/fake_news_detection_nlp.ipynb
+cd notebooks
+jupyter notebook fake_news_detection_nlp.ipynb
 ```
 
-Run all cells in order. BERT training requires a GPU (originally run on Google Colab).
+Run all cells in order.
 
-> **Note:** The notebook was originally developed in Google Colab. Google Drive mount cells have been removed and paths updated to be repo-relative. Some cells (BERT training, FAISS indexing) are computationally expensive and may take significant time on CPU.
+The notebook is located inside the `notebooks/` folder and uses relative paths such as `../data/`, `../models/`, and `../images/results/`. Before running, make sure `Fake.csv` and `True.csv` are placed inside the `data/` folder.
+
+BERT training requires a GPU and was tested successfully on Google Colab with GPU support.
+
+For full BERT training, Google Colab with GPU is recommended. Local execution is possible if all dependencies are installed, but it may be slow or impractical on CPU-only machines.
+
+
+> **Note:** The notebook was originally developed in Google Colab. Google Drive mount cells have been removed, and paths were updated to be repository-relative. Some cells, especially BERT training and FAISS indexing, are computationally expensive and may take significant time on CPU.
 
 ---
 
@@ -424,7 +444,7 @@ Run all cells in order. BERT training requires a GPU (originally run on Google C
 
 This project was developed as an academic team project. The notebook was originally developed and tested in Google Colab, then adapted to use repository-relative paths for easier local and GitHub usage.
 
-AI tools were used to help organize the repository structure, refine documentation, and debug environment/runtime issues. The final notebook was tested successfully in Google Colab with GPU support before upload.
+AI tools were used to assist with repository organization, documentation refinement, and debugging environment/runtime issues. The final notebook was tested successfully in Google Colab with GPU support before upload.
 
 ---
 
@@ -451,14 +471,14 @@ AI tools were used to help organize the repository structure, refine documentati
 
 ## Contributors
 
-| Member   | Name             | GitHub                                            | LinkedIn                                                             |
-|----------|------------------|---------------------------------------------------|----------------------------------------------------------------------|
-| Member 1 | Mariam Adel      | [GitHub](https://github.com/MariamAdel1)             | [LinkedIn](https://www.linkedin.com/in/mariam-adel-9a6978333/)                    |
-| Member 2 | Sara Mohamed     | [GitHub](https://github.com/sara400m)             | [LinkedIn](https://www.linkedin.com/in/sara-mohammed-aa23b32a6/)                    |
-| Member 3 | Shahd AbdElhay   | [GitHub](https://github.com/shahd-abdelhay)             | [LinkedIn](https://www.linkedin.com/in/shahd-abdelhay-3538022a2/)                    |
-| Member 4 | Adam Fadel       | [GitHub](https://github.com/AdamFadel)            | [LinkedIn](https://www.linkedin.com/in/adam-fadel/)                  |
-| Member 5 | Jomana El-Saghier | [GitHub](https://github.com/Jomana-ElSaghier)     | [LinkedIn](https://www.linkedin.com/in/jomana-el-saghier-a602512ba/) |
-| Member 6 | Jana Ahmed       | [GitHub](https://github.com/janaahmeed)             | [LinkedIn](https://www.linkedin.com/in/jana-ahmed-mostafa-1216972a5/)                    |
+| Member   | Name               | GitHub                                             | LinkedIn                                                       |
+|----------|--------------------|----------------------------------------------------|----------------------------------------------------------------|
+| Member 1 | Mariam Adel        | [GitHub](https://github.com/MariamAdel1)           | [LinkedIn](https://www.linkedin.com/in/mariam-adel-9a6978333/) |
+| Member 2 | Sara Mohamed       | [GitHub](https://github.com/sara400m)              | [LinkedIn](https://www.linkedin.com/in/sara-mohammed-aa23b32a6/) |
+| Member 3 | Shahd AbdElhay     | [GitHub](https://github.com/shahd-abdelhay)        | [LinkedIn](https://www.linkedin.com/in/shahd-abdelhay-3538022a2/) |
+| Member 4 | Adam Fadel         | [GitHub](https://github.com/AdamFadel)             | [LinkedIn](https://www.linkedin.com/in/adam-fadel/) |
+| Member 5 | Jomana El-Saghier  | [GitHub](https://github.com/Jomana-ElSaghier)      | [LinkedIn](https://www.linkedin.com/in/jomana-el-saghier-a602512ba/) |
+| Member 6 | Jana Ahmed         | [GitHub](https://github.com/janaahmeed)            | [LinkedIn](https://www.linkedin.com/in/jana-ahmed-mostafa-1216972a5/) |
 
 ---
 
