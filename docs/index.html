@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake News Detection UI Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero" id="top">
+    <nav class="nav shell">
+      <a class="brand" href="#top" aria-label="Fake News Detection home">
+        <span class="brand-mark">NLP</span>
+        <span>Fake News Detection</span>
+      </a>
+      <div class="nav-links" aria-label="Main navigation">
+        <a href="#analyze">Prototype</a>
+        <a href="#models">Models</a>
+        <a href="#explainability">Explainability</a>
+        <a href="#results">Results</a>
+        <a href="#limitations">Limitations</a>
+      </div>
+    </nav>
+
+    <section class="hero-content shell">
+      <div class="hero-copy">
+        <span class="badge warning">Presentation UI Prototype — Not a deployed system</span>
+        <h1>Fake News Detection using NLP</h1>
+        <p class="hero-subtitle">A notebook-based academic NLP project comparing Logistic Regression, LSTM, and BERT for classifying news articles as real or fake.</p>
+        <p class="hero-note">This interface is a visual concept for presentation only. The actual training, evaluation, and predictions are implemented in the project notebook.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#analyze">View Prototype</a>
+          <a class="button secondary" href="#results">See Results</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Project summary card">
+        <div class="status-row">
+          <span class="status-dot"></span>
+          <span>Notebook project tested with GPU support</span>
+        </div>
+        <div class="hero-stat-grid">
+          <div>
+            <strong>3</strong>
+            <span>Models</span>
+          </div>
+          <div>
+            <strong>2</strong>
+            <span>Classes</span>
+          </div>
+          <div>
+            <strong>14</strong>
+            <span>Result Plots</span>
+          </div>
+        </div>
+        <div class="pipeline-card">
+          <span>Input Article</span>
+          <span class="arrow">→</span>
+          <span>NLP Preprocessing</span>
+          <span class="arrow">→</span>
+          <span>Model Prediction</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section shell" id="analyze">
+      <div class="section-heading">
+        <span class="eyebrow">Prototype interaction</span>
+        <h2>Article Input Mockup</h2>
+        <p>Paste a sample article and select a model. This demo changes the visual output only; it is not connected to live model inference.</p>
+      </div>
+
+      <div class="workspace-grid">
+        <article class="card input-card">
+          <label for="articleText">News article text</label>
+          <textarea id="articleText" rows="10">Breaking: You won't believe what happened next! Government officials released a report after a major policy meeting.</textarea>
+          <p class="microcopy">Visual prototype only — no dataset loading, API calls, or backend inference.</p>
+
+          <div class="model-picker" role="group" aria-label="Model selection">
+            <button class="model-option active" data-model="Logistic Regression">Logistic Regression</button>
+            <button class="model-option" data-model="LSTM">LSTM</button>
+            <button class="model-option" data-model="BERT">BERT</button>
+          </div>
+          <button class="button primary wide" id="analyzeBtn">Analyze Article</button>
+        </article>
+
+        <article class="card result-card" aria-live="polite">
+          <div class="result-header">
+            <span class="badge mock">Mock demo output</span>
+            <span id="selectedModel">Logistic Regression</span>
+          </div>
+          <div class="prediction-badge" id="predictionLabel">Prediction: Fake</div>
+          <div class="confidence-wrap">
+            <div class="confidence-text"><span>Confidence</span><strong id="confidenceValue">91.4%</strong></div>
+            <div class="meter"><span id="confidenceMeter" style="width: 91.4%"></span></div>
+          </div>
+          <p id="resultExplanation">The prototype highlights clickbait-style wording such as “breaking” and “you won’t believe” as possible fake-news signals.</p>
+          <div class="callout caution">Demo output based on project concept; actual predictions are generated in the notebook.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section shell" id="models">
+      <div class="section-heading">
+        <span class="eyebrow">Evaluation summary</span>
+        <h2>Model Comparison Dashboard</h2>
+        <p>The values below reproduce the reported notebook metrics for the three implemented models.</p>
+      </div>
+
+      <div class="model-grid">
+        <article class="card model-card">
+          <div class="model-top"><h3>Logistic Regression</h3><span>Baseline</span></div>
+          <div class="metric"><span>Accuracy</span><strong>97.73%</strong><div class="meter"><span style="width:97.73%"></span></div></div>
+          <div class="metric-row"><span>Precision <b>97.13%</b></span><span>Recall <b>98.18%</b></span><span>F1 <b>97.66%</b></span></div>
+        </article>
+
+        <article class="card model-card highlight">
+          <div class="model-top"><h3>LSTM</h3><span>Sequence model</span></div>
+          <div class="metric"><span>Accuracy</span><strong>98.77%</strong><div class="meter"><span style="width:98.77%"></span></div></div>
+          <div class="metric-row"><span>Precision <b>98.29%</b></span><span>Recall <b>99.17%</b></span><span>F1 <b>98.73%</b></span></div>
+        </article>
+
+        <article class="card model-card bert">
+          <div class="model-top"><h3>BERT</h3><span>Transformer</span></div>
+          <div class="metric"><span>Accuracy</span><strong>99.95%</strong><div class="meter"><span style="width:99.95%"></span></div></div>
+          <div class="metric-row"><span>Precision <b>99.95%</b></span><span>Recall <b>99.95%</b></span><span>F1 <b>99.95%</b></span></div>
+        </article>
+      </div>
+
+      <div class="callout caution full">High scores are dataset-specific and should not be generalized to real-world news without external validation.</div>
+    </section>
+
+    <section class="section shell split" id="explainability">
+      <div class="section-heading left">
+        <span class="eyebrow">Interpretability concept</span>
+        <h2>Explainability & Pattern Analysis</h2>
+        <p>The notebook includes TF-IDF features, Logistic Regression coefficients, word clouds, and pattern analysis to make model behavior easier to discuss.</p>
+      </div>
+      <div class="card tags-card">
+        <h3>Important word examples</h3>
+        <div class="tag-cloud">
+          <span>breaking</span>
+          <span>shocking</span>
+          <span>official</span>
+          <span>report</span>
+          <span>Reuters</span>
+          <span>government</span>
+          <span>policy</span>
+          <span>claim</span>
+          <span>confirmed</span>
+          <span>investigation</span>
+        </div>
+        <p class="microcopy">These are presentation examples, not live extracted keywords.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="results">
+      <div class="section-heading">
+        <span class="eyebrow">Notebook outputs</span>
+        <h2>Results Gallery</h2>
+        <p>Selected result images generated by the notebook and used here for presentation context.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-card wide"><img src="../images/results/model_comparison.png" data-fallback="assets/results/model_comparison.png" alt="Model comparison chart"><figcaption>Model Comparison</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/confusion_matrix_lr.png" data-fallback="assets/results/confusion_matrix_lr.png" alt="Logistic Regression confusion matrix"><figcaption>Logistic Regression CM</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/confusion_matrix_lstm.png" data-fallback="assets/results/confusion_matrix_lstm.png" alt="LSTM confusion matrix"><figcaption>LSTM CM</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/confusion_matrix_bert.png" data-fallback="assets/results/confusion_matrix_bert.png" alt="BERT confusion matrix"><figcaption>BERT CM</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/class_distribution.png" data-fallback="assets/results/class_distribution.png" alt="Class distribution plot"><figcaption>Class Distribution</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/wordcloud_fake.png" data-fallback="assets/results/wordcloud_fake.png" alt="Fake news word cloud"><figcaption>Fake News Word Cloud</figcaption></figure>
+        <figure class="gallery-card"><img src="../images/results/wordcloud_real.png" data-fallback="assets/results/wordcloud_real.png" alt="Real news word cloud"><figcaption>Real News Word Cloud</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section shell" id="limitations">
+      <div class="section-heading">
+        <span class="eyebrow">Responsible framing</span>
+        <h2>Limitations</h2>
+        <p>This UI intentionally includes the project limitations so the prototype is not mistaken for a deployed misinformation detection product.</p>
+      </div>
+      <div class="limitation-grid">
+        <div class="card limitation">Dataset-specific results</div>
+        <div class="card limitation">No external validation</div>
+        <div class="card limitation">BERT score may reflect dataset characteristics</div>
+        <div class="card limitation">Notebook-based academic project</div>
+        <div class="card limitation">Not a real-time misinformation detection tool</div>
+        <div class="card limitation">Not a deployed production system</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Academic NLP Portfolio Project</p>
+      <p>UI mockup for presentation only — no deployment claimed.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

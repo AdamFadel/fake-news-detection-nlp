@@ -382,9 +382,29 @@ Results below are taken directly from notebook cell outputs.
 
 ---
 
+---
+
+## Presentation UI Prototype
+
+A static presentation-only UI mockup is included in the `docs/` folder.
+
+Live demo: https://adamfadel.github.io/fake-news-detection-nlp/
+
+This UI is designed only to demonstrate how the notebook-based fake news detection system could look in a future application. It is not connected to live model inference, a backend, an API, or a deployed prediction system.
+
+The actual model training, evaluation, and predictions are implemented in the notebook:
+
+```text
+notebooks/fake_news_detection_nlp.ipynb
+```
+
+
+---
+
 ## Repository Structure
 
 ```
+
 fake-news-detection-nlp/
 ├── README.md
 ├── requirements.txt
@@ -395,9 +415,14 @@ fake-news-detection-nlp/
 │   └── README.md                  ← Dataset placement instructions
 ├── images/
 │   ├── README.md
-│   └── results/                   ← 14 exported plots from notebook outputs
-└── models/
-    └── README.md                  ← Model artifact instructions
+│   └── results/                   ← Exported plots from notebook outputs
+├── models/
+│   └── README.md                  ← Model artifact instructions
+└── docs/
+    ├── index.html                 ← Presentation-only UI mockup
+    ├── styles.css
+    ├── script.js
+    └── README.md
 ```
 
 ---
@@ -453,7 +478,7 @@ AI tools were used to assist with repository organization, documentation refinem
 - **Dataset-specific results:** The high accuracy figures (97–99%) were obtained on a well-known benchmark dataset. These results should not be generalised to real-world or unseen news sources without external validation.
 - **No external validation:** The models were only evaluated on a held-out split of the same dataset. No cross-domain or temporal evaluation was performed.
 - **BERT note:** The near-perfect BERT score (99.95%) is likely a product of dataset characteristics rather than true generalisation ability. Fake news detection in the wild is considerably harder.
-- **No deployment:** This is a notebook-based academic project. There is no web application, API, or deployment pipeline.
+- **No live deployment:** This is a notebook-based academic project. The included UI is a static presentation mockup only and is not connected to live model inference, an API, or a backend.
 - **Data leakage risk:** The FAISS semantic index is built on the full dataset before splitting in some cells. This does not affect the classification metrics, but should be noted.
 
 ---
