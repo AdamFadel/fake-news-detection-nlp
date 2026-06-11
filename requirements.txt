@@ -1,0 +1,32 @@
+# Core data science
+numpy
+pandas
+scipy
+
+# Machine learning
+scikit-learn
+joblib
+
+# NLP and text processing
+nltk
+wordcloud
+
+# Deep learning — LSTM
+tensorflow
+
+# Deep learning — BERT and embeddings
+torch
+transformers
+datasets
+sentence-transformers
+
+# Vector search
+faiss-cpu
+
+# Visualisation
+matplotlib
+seaborn
+
+# Notebook
+jupyter
+ipykernel
