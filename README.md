@@ -382,6 +382,12 @@ Results below are taken directly from notebook cell outputs.
 
 ---
 
+## Project Report
+
+A detailed academic report is available in the `reports/` folder:
+
+[View Project Report](reports/NLP_Fake_News_Detection_Report.pdf)
+
 ---
 
 ## Presentation UI Prototype
@@ -397,7 +403,6 @@ The actual model training, evaluation, and predictions are implemented in the no
 ```text
 notebooks/fake_news_detection_nlp.ipynb
 ```
-
 
 ---
 
@@ -418,6 +423,8 @@ fake-news-detection-nlp/
 │   └── results/                   ← Exported plots from notebook outputs
 ├── models/
 │   └── README.md                  ← Model artifact instructions
+├── reports/
+│   └── NLP_Fake_News_Detection_Report.pdf
 └── docs/
     ├── index.html                 ← Presentation-only UI mockup
     ├── styles.css
